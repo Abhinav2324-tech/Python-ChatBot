@@ -9,7 +9,7 @@ reference information.
 Compare zero-shot, one-shot, and few-shot prompting with the same question.
 Practice writing clear instructions, providing examples, and preserving
 conversation roles. The project uses Python 3, the OpenAI Python SDK,
-`python-dotenv`, `unittest`, Git, and GitHub.
+`python-dotenv`, Git, and GitHub.
 
 ## Features
 
@@ -26,30 +26,28 @@ Python-ChatBot/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
-├── src/
-│   ├── main.py
-│   ├── chatbot/
-│   │   ├── __init__.py
-│   │   ├── chatbot.py
-│   │   └── config.py
-│   ├── exceptions/
-│   │   ├── __init__.py
-│   │   └── chatbot_exceptions.py
-│   ├── prompts/
-│   │   ├── __init__.py
-│   │   ├── demonstration.py
-│   │   ├── few_shot.py
-│   │   ├── one_shot.py
-│   │   └── zero_shot.py
-│   ├── services/
-│   │   ├── __init__.py
-│   │   ├── chatbot_service.py
-│   │   └── openai_service.py
-│   └── utils/
-│       ├── __init__.py
-│       └── conversation_history.py
-└── tests/
-    └── test_prompts.py
+└── src/
+    ├── main.py
+    ├── chatbot/
+    │   ├── __init__.py
+    │   ├── chatbot.py
+    │   └── config.py
+    ├── exceptions/
+    │   ├── __init__.py
+    │   └── chatbot_exceptions.py
+    ├── prompts/
+    │   ├── __init__.py
+    │   ├── demonstration.py
+    │   ├── few_shot.py
+    │   ├── one_shot.py
+    │   └── zero_shot.py
+    ├── services/
+    │   ├── __init__.py
+    │   ├── chatbot_service.py
+    │   └── openai_service.py
+    └── utils/
+        ├── __init__.py
+        └── conversation_history.py
 ```
 
 ## Setup and run
@@ -204,19 +202,6 @@ empty questions, invalid menu choices, connection errors, timeouts, rate
 limits, exhausted quota, and other API failures. Recoverable errors during
 a chat return the user to the question prompt. The console displays safe
 messages without raw API error details.
-
-## Testing
-
-```powershell
-.\venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-All 12 automated tests passed on Python 3.13.3 with OpenAI SDK 2.54.0.
-They cover prompt construction and example counts, bounded history and
-reset, input and configuration validation, mocked responses and API
-errors, and menu recovery. The test suite makes zero network calls.
-Six live API requests also succeeded across the three prompting
-demonstrations, two conversational turns, and one context-only question.
 
 ## References
 
