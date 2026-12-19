@@ -2,6 +2,7 @@
 
 import json
 
+from exceptions.chatbot_exceptions import InputError
 from prompts import few_shot, one_shot, zero_shot
 from utils.conversation_history import ConversationHistory
 
@@ -25,6 +26,13 @@ PROMPT_BUILDERS = {
 }
 
 
+def validate_question(question):
+    cleaned = question.strip()
+    if not cleaned:
+        raise InputError("Enter a question before submitting.")
+    return cleaned
+
+
 class ChatbotService:
     """Build message sequences and request a generated reply."""
 
@@ -35,6 +43,7 @@ class ChatbotService:
 
     def build_prompt(self, question, mode):
         """Return the instructions and messages for an independent question."""
+        question = validate_question(question)
         if mode == "basic":
             return BASIC_INSTRUCTIONS, [{"role": "user", "content": question}]
         return zero_shot.INSTRUCTIONS, PROMPT_BUILDERS[mode](question)
@@ -52,6 +61,7 @@ class ChatbotService:
 
     def chat(self, question):
         """Reply using recent turns and any active reference context."""
+        question = validate_question(question)
         instructions = BASIC_INSTRUCTIONS
         content = question
         if self.reference_context:

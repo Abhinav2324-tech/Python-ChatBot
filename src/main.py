@@ -1,6 +1,10 @@
 """Console entry point for the Python AI Chatbot."""
 
+import argparse
+
 from chatbot.chatbot import create_chatbot
+from exceptions.chatbot_exceptions import ChatbotError
+from prompts.demonstration import run_demonstration
 
 MODES = {
     "1": ("Zero-Shot Prompting", "zero"),
@@ -10,55 +14,78 @@ MODES = {
 }
 
 
+def read_context():
+    print("Enter reference text. Finish with a blank line.")
+    lines = []
+    while line := input():
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
 def prompt_loop(chatbot, mode):
-    """Run one menu mode until the user enters /back."""
+    """Run the selected mode until the user returns to the menu."""
     print("Enter /back to return to the menu.")
     if mode == "context":
         print("Enter /context to set reference text or /clear to reset the conversation.")
     while True:
         question = input("You: ").strip()
-        if question.lower() == "/back":
+        command = question.lower()
+        if command == "/back":
             return
-        if not question:
-            continue
-        if mode != "context":
-            print(f"Bot: {chatbot.answer(question, mode)}")
-        elif question.lower() == "/context":
-            print("Enter reference text. Finish with a blank line.")
-            lines = []
-            while line := input():
-                lines.append(line)
-            chatbot.set_context("\n".join(lines).strip())
+        if mode == "context" and command == "/context":
+            chatbot.set_context(read_context())
             print("Reference context updated.")
-        elif question.lower() == "/clear":
+            continue
+        if mode == "context" and command == "/clear":
             chatbot.clear_conversation()
             print("Conversation cleared.")
-        else:
-            print(f"Bot: {chatbot.chat(question)}")
+            continue
+        try:
+            answer = chatbot.chat(question) if mode == "context" else chatbot.answer(question, mode)
+            print(f"Bot: {answer}")
+        except ChatbotError as error:
+            print(f"Error: {error}")
+        except Exception:
+            print("Error: Unexpected failure. Try again or enter /back.")
 
 
-def main():
+def run_menu():
     print("========== PYTHON AI CHATBOT ==========")
-    try:
-        chatbot = create_chatbot()
-    except ValueError:
-        print("Set OPENAI_API_KEY in the project .env file.")
-        return
-
+    chatbot = None
     while True:
         for choice, (label, _) in MODES.items():
             print(f"{choice}. {label}")
-        exit_choice = str(len(MODES) + 1)
-        print(f"{exit_choice}. Exit")
+        print("5. Exit")
         choice = input("Enter your choice: ").strip()
-        if choice == exit_choice:
+        if choice == "5":
             print("Bot: Goodbye!")
-            return
-        if choice in MODES:
-            prompt_loop(chatbot, MODES[choice][1])
-        else:
+            return 0
+        if choice not in MODES:
             print("Choose an option from the menu.")
+            continue
+        if chatbot is None:
+            chatbot = create_chatbot()
+        prompt_loop(chatbot, MODES[choice][1])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Python AI Chatbot")
+    parser.add_argument("--demo", action="store_true", help="run three live prompting examples")
+    args = parser.parse_args(argv)
+    try:
+        if args.demo:
+            return run_demonstration(create_chatbot())
+        return run_menu()
+    except (EOFError, KeyboardInterrupt):
+        print("\nBot: Goodbye!")
+        return 0
+    except ChatbotError as error:
+        print(f"Error: {error}")
+        return 1
+    except Exception:
+        print("Error: Unexpected application failure.")
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
