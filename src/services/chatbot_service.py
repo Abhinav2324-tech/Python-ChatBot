@@ -13,7 +13,7 @@ class ChatbotService:
         self.openai_service = openai_service
         self.history = ConversationHistory()
 
-    def chat(self, question, cart_summary=None):
+    def chat(self, question, cart_summary=None, last_receipt=None):
         """Answer a food question with menu context and recent turns."""
         question = question.strip()
         if not question:
@@ -24,6 +24,9 @@ class ChatbotService:
         # UC9 - Include current cart state; earlier chat messages may show stale quantities.
         if cart_summary is not None:
             instructions += f"\n\nCurrent cart:\n{cart_summary}"
+        # UC10 - Keep confirmed orders distinct from the current cart.
+        if last_receipt is not None:
+            instructions += f"\n\nMost recent demo order:\n{last_receipt}"
         messages = self.history.messages() + [{"role": "user", "content": question}]
         answer = self.openai_service.generate(instructions, messages)
         self.history.add_turn(question, answer)
