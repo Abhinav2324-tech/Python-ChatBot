@@ -114,12 +114,12 @@ the corresponding use cases in the source.
 | --- | --- | --- |
 | UC1 | `feature/uc-1-food-assistant-setup` | Project structure, dependencies, and environment configuration |
 | UC2 | `feature/uc-2-food-assistant-api` | OpenAI client and request handling |
-| UC8 | `feature/uc-8-food-menu-and-context` | Sample menu, restaurant instructions, and contextual food Q&A |
-| UC9 | `feature/uc-9-order-cart` | Item and quantity validation, cart totals, and cart-aware answers |
-| UC10 | `feature/uc-10-order-checkout` | Confirmed demo checkout, receipts, and order-aware answers |
+| UC3 | `feature/uc-3-food-menu-and-context` | Sample menu, restaurant instructions, and contextual food Q&A |
+| UC4 | `feature/uc-4-order-cart` | Item and quantity validation, cart totals, and cart-aware answers |
+| UC5 | `feature/uc-5-order-checkout` | Confirmed demo checkout, receipts, and order-aware answers |
 
-Feature work was pushed before merging with `--no-ff`. The setup and API
-branches were renamed to reflect their role in the food assistant. Commits
+Feature work was pushed before merging with `--no-ff`. The branch names
+follow the food assistant use cases in order. Commits
 use `[Abhinav]: short description`. README updates go directly to `main`.
 
 ## References

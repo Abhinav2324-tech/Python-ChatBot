@@ -1,4 +1,4 @@
-"""UC7 - Safe error messages for the console."""
+"""User-facing errors for setup, API requests, and food ordering."""
 
 
 class ChatbotError(Exception):

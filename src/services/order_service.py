@@ -1,4 +1,4 @@
-"""UC9 - Manage the cart. UC10 - Record confirmed demo orders."""
+"""UC4 - Manage the cart. UC5 - Record confirmed demo orders."""
 
 from exceptions.chatbot_exceptions import InputError
 from utils.menu import MENU
@@ -21,7 +21,7 @@ class OrderService:
         current = self.cart.get(code, 0)
         updated = current + quantity if action == "add" else current - quantity
 
-        # UC9 - Reject invalid changes before modifying the cart.
+        # UC4 - Reject invalid changes before modifying the cart.
         if updated < 0:
             raise InputError(f"Your cart only has {current} of {MENU[code].name}.")
         if updated > MAX_QUANTITY:
@@ -48,7 +48,7 @@ class OrderService:
         lines.append(f"Total: INR {total}")
         return "\n".join(lines)
 
-    # UC10 - Capture an itemized receipt before emptying the confirmed cart.
+    # UC5 - Capture an itemized receipt before emptying the confirmed cart.
     def place_order(self):
         """Record a confirmed order in this session and return its receipt."""
         if not self.cart:

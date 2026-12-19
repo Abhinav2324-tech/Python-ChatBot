@@ -1,4 +1,4 @@
-"""UC8 - Run a single console conversation about food and the restaurant menu."""
+"""UC3 - Run a single console conversation about food and the restaurant menu."""
 
 from chatbot.chatbot import create_chatbot
 from exceptions.chatbot_exceptions import ChatbotError, InputError
@@ -6,7 +6,7 @@ from services.order_service import OrderService
 from utils.menu import format_menu
 
 
-# UC10 - Present the exact local order total before asking for confirmation.
+# UC5 - Present the exact local order total before asking for confirmation.
 def checkout(order):
     if not order.cart:
         raise InputError("Add a menu item to your cart before checkout.")
@@ -35,7 +35,7 @@ def main():
             if command == "/menu":
                 print(format_menu())
                 continue
-            # UC9 - Handle cart actions locally without calling OpenAI.
+            # UC4 - Handle cart actions locally without calling OpenAI.
             if command == "/cart":
                 print(order.summary())
                 continue
@@ -48,7 +48,7 @@ def main():
                 print("Enter a question before submitting.")
                 continue
 
-            # UC10 - Display the receipt from the last confirmed demo order.
+            # UC5 - Display the receipt from the last confirmed demo order.
             if command == "/order":
                 print(order.last_receipt or "No demo order has been placed this session.")
                 continue
@@ -64,7 +64,7 @@ def main():
                     print(order.change_quantity(action, details))
                     continue
 
-                # UC8 - Create the API client when the first food question is asked.
+                # UC3 - Create the API client when the first food question is asked.
                 if chatbot is None:
                     chatbot = create_chatbot()
                 answer = chatbot.chat(question, order.summary(), order.last_receipt)

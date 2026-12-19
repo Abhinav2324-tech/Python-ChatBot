@@ -1,4 +1,4 @@
-"""UC8 - Answer food questions using the sample menu and recent conversation."""
+"""UC3 - Answer food questions using the sample menu and recent conversation."""
 
 from exceptions.chatbot_exceptions import InputError
 from prompts.food_order import INSTRUCTIONS
@@ -19,12 +19,12 @@ class ChatbotService:
         if not question:
             raise InputError("Enter a question before submitting.")
 
-        # UC8 - Supply the menu on each request so food facts stay consistent.
+        # UC3 - Supply the menu on each request so food facts stay consistent.
         instructions = f"{INSTRUCTIONS}\n\nSample restaurant menu:\n{format_menu()}"
-        # UC9 - Include current cart state; earlier chat messages may show stale quantities.
+        # UC4 - Include current cart state; earlier chat messages may show stale quantities.
         if cart_summary is not None:
             instructions += f"\n\nCurrent cart:\n{cart_summary}"
-        # UC10 - Keep confirmed orders distinct from the current cart.
+        # UC5 - Keep confirmed orders distinct from the current cart.
         if last_receipt is not None:
             instructions += f"\n\nMost recent demo order:\n{last_receipt}"
         messages = self.history.messages() + [{"role": "user", "content": question}]

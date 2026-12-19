@@ -1,4 +1,4 @@
-"""UC8 - Define the sample restaurant menu shared by the console and chatbot."""
+"""UC3 - Define the sample restaurant menu shared by the console and chatbot."""
 
 from dataclasses import dataclass
 
@@ -10,7 +10,7 @@ class MenuItem:
     description: str
 
 
-# UC8 - Item codes stay the same in the menu, conversation, and order commands.
+# UC3 - Item codes stay the same in the menu, conversation, and order commands.
 MENU = {
     "pizza": MenuItem("Margherita Pizza", 299, "Vegetarian, with tomato, mozzarella, and basil"),
     "burger": MenuItem("Paneer Burger", 199, "Vegetarian, with a paneer patty and lettuce"),

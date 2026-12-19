@@ -1,4 +1,4 @@
-"""UC2 - Request text. UC7 - Translate OpenAI API and network errors."""
+"""UC2 - Request text and translate OpenAI API and network errors."""
 
 from openai import (
     APIConnectionError,

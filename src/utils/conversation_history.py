@@ -1,4 +1,4 @@
-"""UC6 - Keep recent complete turns in memory for the current session."""
+"""UC3 - Keep recent complete turns in memory for the current session."""
 
 from collections import deque
 
