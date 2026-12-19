@@ -6,19 +6,35 @@ MODES = {
     "1": ("Zero-Shot Prompting", "zero"),
     "2": ("One-Shot Prompting", "one"),
     "3": ("Few-Shot Prompting", "few"),
-    "4": ("Basic Chat", "basic"),
+    "4": ("Context-Aware Chat", "context"),
 }
 
 
 def prompt_loop(chatbot, mode):
     """Run one menu mode until the user enters /back."""
     print("Enter /back to return to the menu.")
+    if mode == "context":
+        print("Enter /context to set reference text or /clear to reset the conversation.")
     while True:
         question = input("You: ").strip()
         if question.lower() == "/back":
             return
-        if question:
+        if not question:
+            continue
+        if mode != "context":
             print(f"Bot: {chatbot.answer(question, mode)}")
+        elif question.lower() == "/context":
+            print("Enter reference text. Finish with a blank line.")
+            lines = []
+            while line := input():
+                lines.append(line)
+            chatbot.set_context("\n".join(lines).strip())
+            print("Reference context updated.")
+        elif question.lower() == "/clear":
+            chatbot.clear_conversation()
+            print("Conversation cleared.")
+        else:
+            print(f"Bot: {chatbot.chat(question)}")
 
 
 def main():
