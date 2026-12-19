@@ -106,18 +106,21 @@ Python-ChatBot/
 
 ## Food-order use cases
 
-The refactor continues the repository's use-case numbering. Comments and
-module docstrings identify the relevant use case in the source.
+The retained feature branches cover the shared setup and OpenAI integration,
+plus the three food-order use cases. Comments and module docstrings identify
+the corresponding use cases in the source.
 
 | Use case | Feature branch | Scope |
 | --- | --- | --- |
+| UC1 | `feature/uc-1-food-assistant-setup` | Project structure, dependencies, and environment configuration |
+| UC2 | `feature/uc-2-food-assistant-api` | OpenAI client and request handling |
 | UC8 | `feature/uc-8-food-menu-and-context` | Sample menu, restaurant instructions, and contextual food Q&A |
 | UC9 | `feature/uc-9-order-cart` | Item and quantity validation, cart totals, and cart-aware answers |
 | UC10 | `feature/uc-10-order-checkout` | Confirmed demo checkout, receipts, and order-aware answers |
 
-Each branch started from the latest `main`, was pushed before a `--no-ff` merge,
-and remains on GitHub. Commits use `[Abhinav]: short description`. README
-updates are committed directly to `main`.
+Feature work was pushed before merging with `--no-ff`. The setup and API
+branches were renamed to reflect their role in the food assistant. Commits
+use `[Abhinav]: short description`. README updates go directly to `main`.
 
 ## References
 
