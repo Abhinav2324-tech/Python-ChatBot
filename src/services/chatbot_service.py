@@ -1,6 +1,6 @@
 """UC2 - Answer questions. UC3 - Select a prompting technique."""
 
-from prompts import one_shot, zero_shot
+from prompts import few_shot, one_shot, zero_shot
 
 BASIC_INSTRUCTIONS = (
     "You are a helpful AI assistant. "
@@ -10,6 +10,7 @@ BASIC_INSTRUCTIONS = (
 PROMPT_BUILDERS = {
     "zero": zero_shot.build_messages,
     "one": one_shot.build_messages,
+    "few": few_shot.build_messages,
 }
 
 

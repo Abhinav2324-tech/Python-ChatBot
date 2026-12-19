@@ -5,7 +5,8 @@ from chatbot.chatbot import create_chatbot
 MODES = {
     "1": ("Zero-Shot Prompting", "zero"),
     "2": ("One-Shot Prompting", "one"),
-    "3": ("Basic Chat", "basic"),
+    "3": ("Few-Shot Prompting", "few"),
+    "4": ("Basic Chat", "basic"),
 }
 
 
