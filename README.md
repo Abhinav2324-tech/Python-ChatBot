@@ -1,22 +1,77 @@
 # Python-ChatBot
 
-A command-line Python chatbot that uses the OpenAI Responses API to explain
-programming concepts, answer follow-up questions, and respond using supplied
-reference information.
+A command-line food-order assistant built with Python and the OpenAI Responses
+API. Ask about a sample restaurant's food, ingredients, vegetarian choices, and
+prices. Build a cart and confirm a demo order in the same session.
 
-## Objectives and tools
+The sample menu is priced in INR. Cart changes, totals, and checkout run
+locally. The chatbot can answer questions about the current cart and most
+recent receipt. Demo orders stay in memory until you exit. They involve no
+payment, delivery, or restaurant fulfillment.
 
-Compare zero-shot, one-shot, and few-shot prompting with the same question.
-Practice writing clear instructions, providing examples, and preserving
-conversation roles. The project uses Python 3, the OpenAI Python SDK,
-`python-dotenv`, Git, and GitHub.
+## Setup
 
-## Features
+From the repository root in Git Bash, run these commands for a fresh setup.
 
-- Three independent prompting modes and a live comparison command.
-- Context-aware chat with up to six recent complete exchanges in memory.
-- Multiline reference context, conversation reset, and a configurable model.
-- Recoverable errors shown as short console messages.
+```bash
+python -m venv venv
+./venv/Scripts/python.exe -m pip install -r requirements.txt
+if [ ! -f .env ]; then cp .env.example .env; fi
+```
+
+Open `.env` and replace `your_api_key_here` with your OpenAI API key.
+`OPENAI_MODEL` defaults to `gpt-5.4-mini` and can be set to another model
+available to your OpenAI project. Shell environment variables take precedence
+over `.env`. Git ignores `.env` and the virtual environment.
+
+## Run the chatbot
+
+In Git Bash, use:
+
+```bash
+./venv/Scripts/python.exe src/main.py
+```
+
+In PowerShell, use:
+
+```powershell
+.\venv\Scripts\python.exe src/main.py
+```
+
+Type a question such as `Which items are vegetarian?` or
+`What comes in the Paneer Burger?`. You can then ask `How much is it?`
+because the assistant retains up to six recent exchanges. Each API request
+includes the sample menu. When applicable, it also includes the current cart
+and the most recent receipt.
+
+| Input | Action |
+| --- | --- |
+| `/menu` | Show the menu, prices, and item codes. |
+| `add 2 burger` | Add two Paneer Burgers. The command accepts a menu code or full item name. |
+| `remove 1 burger` | Remove one Paneer Burger. |
+| `/cart` | Show quantities and the total in INR. |
+| `/checkout` | Show the total and ask for confirmation. Type `yes` to place the demo order. |
+| `/order` | Show the last confirmed demo receipt. |
+| `/clear` | Clear the AI conversation while keeping the cart and receipt. |
+| `/exit` | End the session. |
+
+You can browse the menu, edit the cart, and check out without an API call.
+OpenAI is used for conversational answers. The assistant is instructed to
+acknowledge details that the sample menu does not provide.
+
+### Example order
+
+```text
+You: add 2 burger
+Added 2 x Paneer Burger.
+You: /checkout
+2 x Paneer Burger - INR 398
+Total: INR 398
+Place this demo order? Type yes to confirm: yes
+Demo order FOOD-001 placed.
+2 x Paneer Burger - INR 398
+Total: INR 398
+```
 
 ## Project structure
 
@@ -37,174 +92,33 @@ Python-ChatBot/
     │   └── chatbot_exceptions.py
     ├── prompts/
     │   ├── __init__.py
-    │   ├── demonstration.py
-    │   ├── few_shot.py
-    │   ├── one_shot.py
-    │   └── zero_shot.py
+    │   └── food_order.py
     ├── services/
     │   ├── __init__.py
     │   ├── chatbot_service.py
-    │   └── openai_service.py
+    │   ├── openai_service.py
+    │   └── order_service.py
     └── utils/
         ├── __init__.py
-        └── conversation_history.py
+        ├── conversation_history.py
+        └── menu.py
 ```
 
-## Setup and run
+## Food-order use cases
 
-Run these commands in PowerShell from the repository root. They use the
-virtual environment's Python directly.
+The refactor continues the repository's use-case numbering. Comments and
+module docstrings identify the relevant use case in the source.
 
-```powershell
-python -m venv venv
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-if (-not (Test-Path -LiteralPath '.env')) { Copy-Item '.env.example' '.env' }
-```
-
-Open `.env` and replace `your_api_key_here` with your OpenAI API key. Leave
-`OPENAI_MODEL=gpt-5.4-mini` or set it to a Responses API model available to
-your account. Environment variables set in the shell take precedence over
-the file. Git ignores `.env` and `venv/`.
-
-```powershell
-.\venv\Scripts\python.exe src/main.py
-```
-
-Choose options 1–3 for independent prompting, 4 for context-aware chat,
-or 5 to exit. Enter `/back` to return to the menu. While in context-aware
-chat, enter `/context` to supply reference text on one or more lines, then
-press Enter on a blank line. Setting new reference text starts a fresh
-conversation. Enter `/clear` to reset both the recent turns and reference
-text. The application keeps this session state in memory.
-
-## Use cases and branching
-
-| Use case | Branch | Implementation commit |
+| Use case | Feature branch | Scope |
 | --- | --- | --- |
-| UC1 · Project setup | `feature/uc-1-project-setup` | `45d8427` |
-| UC2 · Basic AI chatbot | `feature/uc-2-basic-chatbot` | `5134ede` |
-| UC3 · Zero-shot prompting | `feature/uc-3-zero-shot` | `b09fa65` |
-| UC4 · One-shot prompting | `feature/uc-4-one-shot` | `1d31b6f` |
-| UC5 · Few-shot prompting | `feature/uc-5-few-shot` | `6c9332e` |
-| UC6 · Context-aware conversation | `feature/uc-6-context-management` | `e01650a` |
-| UC7 · Error handling and demonstrations | `feature/uc-7-chatbot-enhancement` | `fe9bc32` |
+| UC8 | `feature/uc-8-food-menu-and-context` | Sample menu, restaurant instructions, and contextual food Q&A |
+| UC9 | `feature/uc-9-order-cart` | Item and quantity validation, cart totals, and cart-aware answers |
+| UC10 | `feature/uc-10-order-checkout` | Confirmed demo checkout, receipts, and order-aware answers |
 
-The initial `main` commit contained only this README. Each feature branch
-started from the latest `main`, was pushed before merging, and was retained
-after a `--no-ff` merge. README changes were committed directly to `main`.
-Commit messages use `[Abhinav]: short description`.
-
-## Live prompting comparison
-
-```powershell
-.\venv\Scripts\python.exe src/main.py --demo
-```
-
-The command makes three billable API requests. This run used
-`gpt-5.4-mini`, the same instructions and question, and a 500-token output
-cap for each request. Each request used a fresh input sequence with
-`store=False`. The assistant messages in the inputs are the example
-answers. The responses below came from the live API and can vary across runs.
-
-**Instructions sent with each request**
-
-```text
-Explain programming concepts in simple, concise language. Use one or two sentences when possible. If you are unsure about a detail, say so.
-```
-
-### Zero-shot · 0 examples
-
-The model relies on the shared instructions. In this run it also supplied
-a code example.
-
-```text
-user: What is a function in Python?
-```
-
-**API response**
-
-A function in Python is a reusable block of code that does one specific job. You define it with `def`, give it a name, and optionally pass in inputs called parameters.
-
-Example:
-
-```python
-def greet(name):
-    return f"Hello, {name}"
-```
-
-You can then use it like:
-
-```python
-print(greet("Alice"))
-```
-
-### One-shot · 1 example
-
-The example illustrates the intended definition style. The model answered
-in two sentences in this run.
-
-```text
-user: What is a variable?
-assistant: A variable is a name that refers to a value.
-user: What is a function in Python?
-```
-
-**API response**
-
-A function in Python is a reusable block of code that performs a specific task. You can call it by name whenever you need it, often with inputs called arguments.
-
-### Few-shot · 3 examples
-
-The three examples reinforce the short definition format. The model gave
-a similarly concise, two-sentence answer in this run.
-
-```text
-user: What is a variable?
-assistant: A variable is a name that refers to a value.
-user: What is a loop?
-assistant: A loop repeats a block of instructions.
-user: What is a list?
-assistant: A list is an ordered collection of values.
-user: What is a function in Python?
-```
-
-**API response**
-
-A function is a reusable block of code that performs a task. You can call it with inputs, and it can return a result.
-
-## Context-aware chat
-
-This live exchange shows a follow-up resolved using earlier messages.
-
-```text
-You: What is Python? Answer in one short sentence.
-Bot: Python is a versatile, high-level programming language used for many kinds of software development.
-You: Can it be used for AI? Answer in one short sentence.
-Bot: Yes, Python is widely used for AI because it has powerful libraries and tools for machine learning and data analysis.
-```
-
-### Answers based on reference context
-
-The application puts the question and reference text in separate JSON fields.
-The instructions ask the model to treat the reference text as data, answer
-from it, and acknowledge missing facts. This can reduce hallucinations.
-
-```text
-Reference context: Training starts at 9 AM and ends at 5 PM.
-You: When does training end, and who is the trainer?
-Bot: Training ends at 5 PM. The trainer is not mentioned in the context.
-```
-
-## Error handling
-
-The console reports missing or invalid credentials, invalid model settings,
-empty questions, invalid menu choices, connection errors, timeouts, rate
-limits, exhausted quota, and other API failures. Recoverable errors during
-a chat return the user to the question prompt. The console displays safe
-messages without raw API error details.
+Each branch started from the latest `main`, was pushed before a `--no-ff` merge,
+and remains on GitHub. Commits use `[Abhinav]: short description`. README
+updates are committed directly to `main`.
 
 ## References
 
-- [ChatGPT Prompt Engineering for Developers](https://www.deeplearning.ai/courses/chatgpt-prompt-eng)
 - [OpenAI API developer quickstart](https://developers.openai.com/api/docs/quickstart)
-- [Python REST API Client reference project](https://github.com/Abhinav2324-tech/python-REST-API)
