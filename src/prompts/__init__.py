@@ -1,1 +1,1 @@
-"""Prompting techniques for programming questions."""
+"""Instructions for the food-order assistant."""
