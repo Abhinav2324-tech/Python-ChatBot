@@ -13,7 +13,7 @@ class ChatbotService:
         self.openai_service = openai_service
         self.history = ConversationHistory()
 
-    def chat(self, question):
+    def chat(self, question, cart_summary=None):
         """Answer a food question with menu context and recent turns."""
         question = question.strip()
         if not question:
@@ -21,6 +21,9 @@ class ChatbotService:
 
         # UC8 - Supply the menu on each request so food facts stay consistent.
         instructions = f"{INSTRUCTIONS}\n\nSample restaurant menu:\n{format_menu()}"
+        # UC9 - Include current cart state; earlier chat messages may show stale quantities.
+        if cart_summary is not None:
+            instructions += f"\n\nCurrent cart:\n{cart_summary}"
         messages = self.history.messages() + [{"role": "user", "content": question}]
         answer = self.openai_service.generate(instructions, messages)
         self.history.add_turn(question, answer)

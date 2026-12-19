@@ -10,7 +10,7 @@ class ConfigurationError(ChatbotError):
 
 
 class InputError(ChatbotError):
-    """The question is empty."""
+    """The question or food-order input is invalid."""
 
 
 class APIRequestError(ChatbotError):
