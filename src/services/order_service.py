@@ -1,4 +1,4 @@
-"""UC9 - Manage quantities and totals for a session's food-order cart."""
+"""UC9 - Manage the cart. UC10 - Record confirmed demo orders."""
 
 from exceptions.chatbot_exceptions import InputError
 from utils.menu import MENU
@@ -11,6 +11,8 @@ class OrderService:
 
     def __init__(self):
         self.cart = {}
+        self.order_count = 0
+        self.last_receipt = None
 
     def change_quantity(self, action, details):
         """Add or remove food by code or exact name."""
@@ -45,6 +47,18 @@ class OrderService:
             lines.append(f"{quantity} x {item.name} - INR {subtotal}")
         lines.append(f"Total: INR {total}")
         return "\n".join(lines)
+
+    # UC10 - Capture an itemized receipt before emptying the confirmed cart.
+    def place_order(self):
+        """Record a confirmed order in this session and return its receipt."""
+        if not self.cart:
+            raise InputError("Add a menu item to your cart before checkout.")
+        self.order_count += 1
+        self.last_receipt = (
+            f"Demo order FOOD-{self.order_count:03d} placed.\n{self.summary()}"
+        )
+        self.cart.clear()
+        return self.last_receipt
 
     @staticmethod
     def _read_item(details):
