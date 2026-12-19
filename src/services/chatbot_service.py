@@ -1,13 +1,16 @@
 """UC2 - Answer questions. UC3 - Select a prompting technique."""
 
-from prompts import zero_shot
+from prompts import one_shot, zero_shot
 
 BASIC_INSTRUCTIONS = (
     "You are a helpful AI assistant. "
     "Provide clear, accurate, and easy-to-understand answers."
 )
 
-PROMPT_BUILDERS = {"zero": zero_shot.build_messages}
+PROMPT_BUILDERS = {
+    "zero": zero_shot.build_messages,
+    "one": one_shot.build_messages,
+}
 
 
 class ChatbotService:
